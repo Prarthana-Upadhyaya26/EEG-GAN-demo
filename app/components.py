@@ -29,13 +29,13 @@ def plot_raw_signal(trial: np.ndarray, color: str = "#2c3e50", title: str = "Raw
     time = np.arange(len(sig)) / 100.0
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=time, y=sig, mode="lines", line=dict(color=color, width=1.6)))
-    fig.update_layout(title=title, xaxis_title="Time (s)", yaxis_title="Amplitude (µV)", template="plotly_white", height=300)
+    fig.update_layout(title=title, xaxis_title="Time (s)", yaxis_title="Amplitude (µV)", template="plotly_dark", height=300)
     return fig
 
 
 def plot_confusion_matrix(cm: np.ndarray, class_names: list[str], color: str = "#2ecc71") -> go.Figure:
     fig = go.Figure(data=go.Heatmap(z=cm, x=class_names, y=class_names, colorscale=[[0, "#f8f9fa"], [1, color]], text=cm, texttemplate="%{text}", textfont={"size": 16}))
-    fig.update_layout(template="plotly_white", height=350, xaxis_title="Predicted", yaxis_title="Actual")
+    fig.update_layout(template="plotly_dark", height=350, xaxis_title="Predicted", yaxis_title="Actual")
     return fig
 
 
@@ -44,7 +44,7 @@ def plot_kappa_trajectory(kappa: np.ndarray, color: str = "#2ecc71") -> go.Figur
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=time, y=kappa, mode="lines", line=dict(color=color, width=3)))
     fig.add_hline(y=0.5, line_dash="dash", line_color="gray")
-    fig.update_layout(template="plotly_white", xaxis_title="Time (s)", yaxis_title="Kappa", height=300)
+    fig.update_layout(template="plotly_dark", xaxis_title="Time (s)", yaxis_title="Kappa", height=300)
     return fig
 
 
@@ -57,7 +57,7 @@ def plot_ratio_curve(anchors: dict[str, list[float]], selected_phase: int, all_p
         y_vals = np.asarray(phase["ratio_anchors"]["y"], dtype=float)
         acc = np.interp(ratios, x_vals, y_vals)
         fig.add_trace(go.Scatter(x=ratios, y=acc, mode="lines", name=phase["name"], line=dict(color=phase["color"], width=4 if phase_num == selected_phase else 2), opacity=1.0 if phase_num == selected_phase else 0.55))
-    fig.update_layout(template="plotly_white", height=350, xaxis_title="% Real Data in Training", yaxis_title="Accuracy")
+    fig.update_layout(template="plotly_dark", height=350, xaxis_title="% Real Data in Training", yaxis_title="Accuracy")
     return fig
 
 
@@ -69,7 +69,7 @@ def plot_psd_comparison(real_trial: np.ndarray, fake_trial: np.ndarray, color: s
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=freqs_r, y=psd_r, mode="lines", name="Real", line=dict(color=color, width=2)))
     fig.add_trace(go.Scatter(x=freqs_f, y=psd_f, mode="lines", name="Synthetic", line=dict(color="#7f8c8d", width=2, dash="dash")))
-    fig.update_layout(template="plotly_white", xaxis_title="Frequency (Hz)", yaxis_title="PSD", height=250)
+    fig.update_layout(template="plotly_dark", xaxis_title="Frequency (Hz)", yaxis_title="PSD", height=250)
     return fig
 
 
@@ -105,7 +105,7 @@ def plot_multichannel_stack(trial: np.ndarray, meta: dict, title: str = "") -> g
         fig.update_yaxes(title_text=ch, title_font=dict(size=10), showticklabels=False, row=row, col=1)
 
     fig.update_xaxes(title_text="Time (s)", row=n_ch, col=1)
-    fig.update_layout(template="plotly_white", height=90 * n_ch + 60, title=title, margin=dict(t=40 if title else 20, b=30))
+    fig.update_layout(template="plotly_dark", height=90 * n_ch + 60, title=title, margin=dict(t=40 if title else 20, b=30))
     return fig
 
 
@@ -143,7 +143,7 @@ def plot_annotated_hero_channel(trial: np.ndarray, meta: dict) -> go.Figure:
     fig.add_annotation(x=(m0 + m1) / 2 / fs, y=1.0, yref="paper", yanchor="bottom", showarrow=False, text="Motor Imagery", font=dict(size=10, color="#c0392b"))
     fig.add_annotation(x=(r0 + r1) / 2 / fs, y=1.0, yref="paper", yanchor="bottom", showarrow=False, text="Rebound", font=dict(size=10, color="#1e8449"))
 
-    fig.update_layout(template="plotly_white", height=340, title=f"Channel {hero} — {meta['class_name']} imagery", xaxis_title="Time (s)", yaxis_title="Amplitude (µV)", margin=dict(t=60))
+    fig.update_layout(template="plotly_dark", height=340, title=f"Channel {hero} — {meta['class_name']} imagery", xaxis_title="Time (s)", yaxis_title="Amplitude (µV)", margin=dict(t=60))
     return fig
 
 
@@ -240,7 +240,7 @@ def render_real_vs_fake(phase_data: dict, phase_num: int) -> None:
         st.caption("**Plot A**")
         fig_a = go.Figure()
         fig_a.add_trace(go.Scatter(x=time, y=sig_a, mode="lines", line=dict(color=phase_data["color"])))
-        fig_a.update_layout(template="plotly_white", height=180, margin=dict(t=20, b=10), showlegend=False)
+        fig_a.update_layout(template="plotly_dark", height=180, margin=dict(t=20, b=10), showlegend=False)
         fig_a.update_xaxes(visible=False)
         fig_a.update_yaxes(visible=False)
         st.plotly_chart(fig_a, width="stretch")
@@ -248,7 +248,7 @@ def render_real_vs_fake(phase_data: dict, phase_num: int) -> None:
         st.caption("**Plot B**")
         fig_b = go.Figure()
         fig_b.add_trace(go.Scatter(x=time, y=sig_b, mode="lines", line=dict(color="#6c757d")))
-        fig_b.update_layout(template="plotly_white", height=180, margin=dict(t=20, b=10), showlegend=False)
+        fig_b.update_layout(template="plotly_dark", height=180, margin=dict(t=20, b=10), showlegend=False)
         fig_b.update_xaxes(visible=False)
         fig_b.update_yaxes(visible=False)
         st.plotly_chart(fig_b, width="stretch")
@@ -302,54 +302,89 @@ def render_real_vs_fake(phase_data: dict, phase_num: int) -> None:
             st.info("Phase 3: very realistic; subtle spectral/timing cues remain the differentiator.")
 
 
-def render_live_preprocessing(phase_data: dict, color: str) -> None:
-    # New layout: large centered raw signal generated from eeg_synthesis, with sidebar controls
+def render_live_preprocessing(phase_data: dict, color: str, phase_num: int) -> None:
     st.markdown("### 🎛️ Preprocessing — Live Preview")
-    # generate one demo trial from the synthesizer so the user always sees a clean example
-    seed = st.sidebar.number_input("Seed", min_value=0, max_value=1_000_000, value=42, step=1, key="preproc_seed")
-    class_opt = st.sidebar.selectbox("Class", phase_data.get("class_names", ["Right Hand", "Left Hand", "Foot"])[:3], index=0, key="preproc_class")
+
+    control_col, display_col = st.columns([1, 2])
+    state_key = f"preproc_state_{phase_num}"
+    class_options = phase_data.get("class_names", ["Right Hand", "Left Hand", "Foot"])[:3]
+
+    if state_key not in st.session_state:
+        st.session_state[state_key] = {
+            "seed": 42,
+            "class_name": class_options[0],
+            "history": [],
+            "signature": None,
+        }
+
+    with control_col:
+        st.markdown("#### Controls")
+        seed = st.number_input(
+            "Seed",
+            min_value=0,
+            max_value=1_000_000,
+            value=int(st.session_state[state_key]["seed"]),
+            step=1,
+            key=f"preproc_seed_{phase_num}",
+        )
+        class_opt = st.selectbox(
+            "Class",
+            class_options,
+            index=class_options.index(st.session_state[state_key]["class_name"]) if st.session_state[state_key]["class_name"] in class_options else 0,
+            key=f"preproc_class_{phase_num}",
+        )
+
     demo_trial, demo_meta = generate_real_trial(class_opt, n_samples=550, seed=int(seed))
     demo_sig = demo_trial.mean(axis=1) if demo_trial.ndim == 2 else get_signal(demo_trial)
+    signature = (int(seed), class_opt)
 
-    # Sidebar controls for preprocessing steps (one-click action buttons)
-    st.sidebar.markdown("---")
-    st.sidebar.markdown("### Preprocessing Actions")
-    if "preproc_history" not in st.session_state:
-        st.session_state["preproc_history"] = [{"label": "raw", "signal": demo_sig}]
+    if st.session_state[state_key]["signature"] != signature:
+        st.session_state[state_key]["signature"] = signature
+        st.session_state[state_key]["seed"] = int(seed)
+        st.session_state[state_key]["class_name"] = class_opt
+        st.session_state[state_key]["history"] = [{"label": "raw", "signal": demo_sig}]
+    elif not st.session_state[state_key]["history"]:
+        st.session_state[state_key]["history"] = [{"label": "raw", "signal": demo_sig}]
 
-    if st.sidebar.button("Apply Bandpass"):
-        cur = st.session_state["preproc_history"][-1]["signal"]
-        proc = apply_bandpass(cur, demo_meta.get("fs", 100.0), 0.5, 30.0)
-        st.session_state["preproc_history"].append({"label": "bandpass", "signal": proc})
-    if st.sidebar.button("Apply Notch"):
-        cur = st.session_state["preproc_history"][-1]["signal"]
-        proc = apply_notch(cur, demo_meta.get("fs", 100.0), 50)
-        st.session_state["preproc_history"].append({"label": "notch", "signal": proc})
-    if st.sidebar.button("Apply CAR"):
-        # for demo, re-generate as mean across channels -> simulate CAR
-        cur = st.session_state["preproc_history"][-1]["signal"]
-        st.session_state["preproc_history"].append({"label": "car", "signal": cur})
-    if st.sidebar.button("Baseline Correct"):
-        cur = st.session_state["preproc_history"][-1]["signal"]
-        proc = apply_baseline_correction(cur, 20)
-        st.session_state["preproc_history"].append({"label": "baseline", "signal": proc})
-    if st.sidebar.button("Undo Last Step"):
-        if len(st.session_state["preproc_history"]) > 1:
-            st.session_state["preproc_history"].pop()
+    with control_col:
+        st.markdown("#### Actions")
+        action_row_1 = st.columns(2)
+        action_row_2 = st.columns(2)
 
-    # show central large signal
-    cur_signal = st.session_state["preproc_history"][-1]["signal"]
+        if action_row_1[0].button("Apply Bandpass", key=f"bandpass_{phase_num}"):
+            cur = st.session_state[state_key]["history"][-1]["signal"]
+            proc = apply_bandpass(cur, demo_meta.get("fs", 100.0), 0.5, 30.0)
+            st.session_state[state_key]["history"].append({"label": "bandpass", "signal": proc})
+        if action_row_1[1].button("Apply Notch", key=f"notch_{phase_num}"):
+            cur = st.session_state[state_key]["history"][-1]["signal"]
+            proc = apply_notch(cur, demo_meta.get("fs", 100.0), 50)
+            st.session_state[state_key]["history"].append({"label": "notch", "signal": proc})
+        if action_row_2[0].button("Apply CAR", key=f"car_{phase_num}"):
+            cur = st.session_state[state_key]["history"][-1]["signal"]
+            st.session_state[state_key]["history"].append({"label": "car", "signal": cur})
+        if action_row_2[1].button("Baseline Correct", key=f"baseline_{phase_num}"):
+            cur = st.session_state[state_key]["history"][-1]["signal"]
+            proc = apply_baseline_correction(cur, 20)
+            st.session_state[state_key]["history"].append({"label": "baseline", "signal": proc})
+
+        if st.button("Undo Last Step", key=f"undo_{phase_num}"):
+            if len(st.session_state[state_key]["history"]) > 1:
+                st.session_state[state_key]["history"].pop()
+
+    cur_signal = st.session_state[state_key]["history"][-1]["signal"]
     time = np.arange(len(cur_signal)) / demo_meta.get("fs", 100.0)
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=time, y=demo_sig, mode="lines", name="Raw (center)", line=dict(color="lightgray", width=1.2, dash="dot")))
-    fig.add_trace(go.Scatter(x=time, y=cur_signal, mode="lines", name="Processed", line=dict(color=color, width=3)))
-    fig.update_layout(template="plotly_white", height=520, title="Centered Raw Signal — Apply steps from sidebar", xaxis_title="Time (s)", yaxis_title="Amplitude (µV)")
-    st.plotly_chart(fig, width="stretch")
 
-    # transformation timeline thumbnails
+    with display_col:
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=time, y=demo_sig, mode="lines", name="Raw (center)", line=dict(color="lightgray", width=1.2, dash="dot")))
+        fig.add_trace(go.Scatter(x=time, y=cur_signal, mode="lines", name="Processed", line=dict(color=color, width=3)))
+        fig.update_layout(template="plotly_dark", height=520, title="Centered Raw Signal — Apply steps in the local panel", xaxis_title="Time (s)", yaxis_title="Amplitude (µV)")
+        st.plotly_chart(fig, width="stretch")
+
     st.markdown("### Transformation history")
-    cols = st.columns(min(4, len(st.session_state["preproc_history"])))
-    for i, h in enumerate(st.session_state["preproc_history"][-4:]):
+    history = st.session_state[state_key]["history"][-4:]
+    cols = st.columns(max(1, len(history)))
+    for i, h in enumerate(history):
         with cols[i]:
             st.markdown(f"**{h['label']}**")
             st.line_chart(h["signal"], height=120)
@@ -485,5 +520,5 @@ def render_classifiers(phase_data: dict, phase_num: int) -> None:
             textposition="outside",
         )
     )
-    fig.update_layout(template="plotly_white", height=320, margin=dict(l=20, r=20, t=20, b=20), xaxis_title="Accuracy (%)")
+    fig.update_layout(template="plotly_dark", height=320, margin=dict(l=20, r=20, t=20, b=20), xaxis_title="Accuracy (%)")
     st.plotly_chart(fig, width="stretch")
